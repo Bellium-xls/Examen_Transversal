@@ -49,7 +49,6 @@ def precio_maximo_validado(rango_minimo):
                 print("Error, tiene que ser un número entero mayor o igual a cero y ser mayor que el rango minimo.")
         except ValueError:
             print("Error, tiene que ser un número entero mayor o igual a cero.")
-################################################################################################################
 #OPCION 2
 def Búsqueda_de_series_por_rango_de_precio(precio_min, precio_max):
     lista_con_animes_que_si_cumplen = []
@@ -69,14 +68,25 @@ def Búsqueda_de_series_por_rango_de_precio(precio_min, precio_max):
         for anime in lista_con_animes_que_si_cumplen:
             print(anime)                
 ################################################################################################################
+#VALIDACION CODIGO
+def codigo_validado():
+    while True:
+        code_true = input("Ingrese el código del anime: ").lower()
+        if len(code_true) > 0:
+            return code_true
+        else:
+            print("Error, el código debe tener más de un caracter y no debe estar vacio o tener solo espacios.")
 #OPCION 3
-def Actualizar_precio_de_serie():
-    
+def Actualizar_precio_de_serie(codigo_anime, nuevo_precio):
+    for cada_anime_del_catalogo in catalogo.items():
+        if codigo_anime in catalogo:
+            
 ################################################################################################################
 #MENÚ INTERACTIVO
 def mostrar_menu():
     print("========== MENÚ PRINCIPAL ==========")
     print("1. Episodios por género\n2. Búsqueda de series por rango de precio\n3. Actualizar precio de serie\n4. Agregar serie\n5. Eliminar serie\n6. Salir")
+
 def opcion_menu():
     while True:
         opcion = input("Elige tu opcion: ").strip()
@@ -84,6 +94,7 @@ def opcion_menu():
             return opcion
         else:
             print("Error, su respuesta está, malota.")
+
 def inicio_de_programa():
     while True:
         mostrar_menu()
