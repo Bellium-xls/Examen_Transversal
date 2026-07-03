@@ -1,10 +1,11 @@
+lista_con_animes_que_si_cumplen = []
 series = {
     'AN001': ['Attack on Titan',    'accion',  'MAPPA',      'M',  False, 'Japon'],         #CLAVE VALE POSICION 0 : VALOR VALE POSICION 1
     'AN002': ['Your Name',          'romance', 'CoMix Wave', 'PG', True,  'Japon'],         #for cada anime in series.items():
     'AN003': ['One Punch Man',      'comedia', 'J.C.Staff',  'PG', False, 'Japon'],             #cada anime = 'AN001': ['Attack on Titan','accion','MAPPA','M',False,'Japon']
     'AN004': ['Kimetsu no Yaiba',   'accion',  'ufotable',   'PG', True,  'Japon'],         # LLAVE : VALOR
     'AN005': ['No Game No Life',    'isekai',  'Madhouse',   'PG', True,  'Japon'],
-    'AN006': ['Violet Evergarden',  'drama',   'KyoAni',     'G',  True,  'Japon'],}
+    'AN006': ['Violet Evergarden',  'drama',   'KyoAni',     'G',  True,  'Japon'],}        #ATAJO: CTRL + ALT + DIRECCIONALES
 catalogo = {
     'AN001': [9990,  75],
     'AN002': [4990,   0],
@@ -13,6 +14,14 @@ catalogo = {
     'AN005': [5990,  13],
     'AN006': [6990,  13],}
 ################################################################################################################
+#VALIDACION GENERO
+def genero_del_anime_validado():
+    while True:
+        genero = input("Ingrese el genero del anime: ").lower().strip()
+        if len(genero) > 0:
+            return genero
+        else:
+            print("Error, el genero debe tener más de un caracter y no debe estar vacio o tener solo espacios.")
 #OPCION 1
 def cantidad_capitulos_por_genero(genero):          #FUNCION NUEVA PARA LA ET
     acumulador_episodios = 0
@@ -51,7 +60,6 @@ def precio_maximo_validado(rango_minimo):
             print("Error, tiene que ser un número entero mayor o igual a cero.")
 #OPCION 2
 def Búsqueda_de_series_por_rango_de_precio(precio_min, precio_max):
-    lista_con_animes_que_si_cumplen = []
     for cada_anime_del_catalogo in catalogo.items():    #ITERAMOS LA TUPLA CATALOGO
         if (cada_anime_del_catalogo[1][0] >= precio_min and cada_anime_del_catalogo[1][0] <= precio_max) and (cada_anime_del_catalogo[1][1] > 0):   #CONDICIONALES
             codigo_anime = cada_anime_del_catalogo[0]   #ASIGNAMOS EL CODIGO DEL ANIME
@@ -68,19 +76,38 @@ def Búsqueda_de_series_por_rango_de_precio(precio_min, precio_max):
         for anime in lista_con_animes_que_si_cumplen:
             print(anime)                
 ################################################################################################################
-#VALIDACION CODIGO
+#VALIDACION CODIGO Y NUEVO PRECIO
 def codigo_validado():
     while True:
-        code_true = input("Ingrese el código del anime: ").lower()
+        code_true = input("Ingrese el código del anime: ").lower().strip()
         if len(code_true) > 0:
             return code_true
         else:
             print("Error, el código debe tener más de un caracter y no debe estar vacio o tener solo espacios.")
+def nuevo_precio_validado():
+    while True:
+        try:
+            nuevo_precio = int(input("Ingrese la cantidad del nuevo precio que tendrá: "))
+        except ValueError:
+            print("Error, debe ser un numero entero mayor a cero.")
+            continue
+        if nuevo_precio <= 0:
+            print("Error, el nuevo precio debe ser un numero entero mayor que cero.")
+            continue
+        else:
+            return nuevo_precio
 #OPCION 3
 def Actualizar_precio_de_serie(codigo_anime, nuevo_precio):
-    for cada_anime_del_catalogo in catalogo.items():
-        if codigo_anime in catalogo:
-            
+    while True:
+        for cada_anime_del_catalogo in catalogo.items():
+            if codigo_anime in catalogo:
+                cada_anime_del_catalogo[1][1] = nuevo_precio
+            else:
+                print("No está esté anime en la lista.")
+################################################################################################################
+#OPCION 4
+def Agregar_serie(codigo, titulo, genero, estudio, clasificacion, subtitulado, pais_origen, precio, episodios):
+
 ################################################################################################################
 #MENÚ INTERACTIVO
 def mostrar_menu():
@@ -100,12 +127,14 @@ def inicio_de_programa():
         mostrar_menu()
         opcion_usuario = opcion_menu()
         if opcion_usuario == "1":
-            genero = input("Ingrese genero: ")  #VALIDAR MÁS TARDE
-            cantidad_capitulos_por_genero(genero)
+            genero_del_anime_filtro = genero_del_anime_validado()
+            cantidad_capitulos_por_genero(genero_del_anime_filtro)
         elif opcion_usuario == "2":
             rango_min = precio_minimo_validado()
             rango_max = precio_maximo_validado(rango_min)
             Búsqueda_de_series_por_rango_de_precio(rango_min, rango_max)
         elif opcion_usuario == "3":
-
-inicio_de_programa()
+            codigo_del_anime = codigo_validado()
+            nuevo_precio_del_anime = nuevo_precio_validado()
+            Actualizar_precio_de_serie(codigo_del_anime, nuevo_precio_del_anime)
+        elif opcion_usuario == "4":
