@@ -5,16 +5,25 @@ series = {
     'AN003': ['One Punch Man',      'comedia', 'J.C.Staff',  'PG', False, 'Japon'],             #cada anime = 'AN001': ['Attack on Titan','accion','MAPPA','M',False,'Japon']
     'AN004': ['Kimetsu no Yaiba',   'accion',  'ufotable',   'PG', True,  'Japon'],         # LLAVE : VALOR
     'AN005': ['No Game No Life',    'isekai',  'Madhouse',   'PG', True,  'Japon'],
-    'AN006': ['Violet Evergarden',  'drama',   'KyoAni',     'G',  True,  'Japon'],}        #ATAJO: CTRL + ALT + DIRECCIONALES
+    'AN006': ['Violet Evergarden',  'drama',   'KyoAni',     'G',  True,  'Japon'],
+    }        #ATAJO: CTRL + ALT + DIRECCIONALES
 catalogo = {
     'AN001': [9990,  75],
     'AN002': [4990,   0],
     'AN003': [7990,  12],
     'AN004': [8990,  26],
     'AN005': [5990,  13],
-    'AN006': [6990,  13],}
+    'AN006': [6990,  13],
+    }
 ################################################################################################################
-#VALIDACION GENERO
+# FUNCIONES DE VALIDACION
+def codigo_validado():
+    while True:
+        code_true = input("Ingrese el código del anime: ").upper().strip()
+        if len(code_true) > 0:
+            return code_true
+        else:
+            print("Error, el código debe tener más de un caracter y no debe estar vacio o tener solo espacios.")
 def genero_del_anime_validado():
     while True:
         genero = input("Ingrese el genero del anime: ").lower().strip()
@@ -22,6 +31,76 @@ def genero_del_anime_validado():
             return genero
         else:
             print("Error, el genero debe tener más de un caracter y no debe estar vacio o tener solo espacios.")
+def titulo_del_anime_validado():
+    while True:
+        titulo = input("Ingrese el titulo del anime: ").lower().strip()
+        if len(titulo) > 0:
+            return titulo
+        else:
+            print("Error, el titulo debe tener más de un caracter y no debe estar vacio o tener solo espacios.")
+def casa_animadora_validada():
+    while True:
+        estudio = input("Ingrese la casa animadora del anime: ").upper().strip()
+        if len(estudio) > 0:
+            return estudio
+        else:
+            print("Error, la casa animadora debe tener más de un caracter y no debe estar vacio o tener solo espacios.")
+def clasificacion_validada():
+    while True:
+        clasificacion = input("¿Que clasificacion es tú anime? (M/PG/G)\n").upper().strip()
+        if len(clasificacion) > 0:
+            if clasificacion in ["M", "PG", "G"]:
+                return clasificacion
+            else:
+                print("Solo ingrese uno de las clasificaciones en pantalla.")
+        else:
+            print("Error, no puedes dejar solo espacios o dejarlo vacio.")
+def subtitulado_validado():
+    while True:
+        subtitulo = input("¿Está subtitulado? (s/n)\n").lower().strip()
+        if len(subtitulo) > 0:
+            if subtitulo == "s":
+                return True
+            elif subtitulo == "n":
+                return False
+            else:
+                print("Solo puedes ingresar s o n.")
+        else:
+            print("Error, no puedes dejar espacio vacio o solo espacios.")
+def pais_origen_validado():
+    while True:
+        pais = input("¿De que pais es originario tú anime? \n").lower().strip()
+        if len(pais) > 0:
+            return pais
+        else:
+            print("Error, no puedes dejar vacio o solamente espacios.")
+def nuevo_precio_validado():
+    while True:
+        try:
+            nuevo_precio = int(input("Ingrese la cantidad del precio que tendrá: "))
+        except ValueError:
+            print("Error, debe ser un numero entero mayor a cero.")
+            continue
+        if nuevo_precio <= 0:
+            print("Error, el precio debe ser un numero entero mayor que cero.")
+            continue
+        else:
+            return nuevo_precio
+def capitulos_validados():
+    while True:
+        try:
+            episodios = int(input("¿Cuantos capitulos tiene? "))
+        except ValueError:
+            print("Error, debe ser numero entero positivo.")
+        if episodios == 0:
+            print("Tú anime es una pelicula.")
+            return episodios
+        elif episodios > 0:
+            print(f"Tu anime tiene un total de {episodios} episodios.")
+            return episodios
+        else:
+            print("Error, debe ser un numero positivo mayor o igual que cero.")
+################################################################################################################
 #OPCION 1
 def cantidad_capitulos_por_genero(genero):          #FUNCION NUEVA PARA LA ET
     acumulador_episodios = 0
@@ -76,39 +155,50 @@ def Búsqueda_de_series_por_rango_de_precio(precio_min, precio_max):
         for anime in lista_con_animes_que_si_cumplen:
             print(anime)                
 ################################################################################################################
-#VALIDACION CODIGO Y NUEVO PRECIO
-def codigo_validado():
+def continuar_actualizacion_validado():
     while True:
-        code_true = input("Ingrese el código del anime: ").lower().strip()
-        if len(code_true) > 0:
-            return code_true
+        siono = input("¿Desea actualizar otro precio? (s/n)"\n ).strip().lower()
+        if (len(siono) > 0):
+            if siono == "s":
+                return siono
+            elif siono == "n":
+                return siono
+            else:
+                print("Ingrese solamente una de las dos opciones presentes.")
         else:
-            print("Error, el código debe tener más de un caracter y no debe estar vacio o tener solo espacios.")
-def nuevo_precio_validado():
-    while True:
-        try:
-            nuevo_precio = int(input("Ingrese la cantidad del nuevo precio que tendrá: "))
-        except ValueError:
-            print("Error, debe ser un numero entero mayor a cero.")
-            continue
-        if nuevo_precio <= 0:
-            print("Error, el nuevo precio debe ser un numero entero mayor que cero.")
-            continue
-        else:
-            return nuevo_precio
+            print("Error, no puedes dejar espacios vacios o solo espacios.")
 #OPCION 3
 def Actualizar_precio_de_serie(codigo_anime, nuevo_precio):
-    while True:
-        for cada_anime_del_catalogo in catalogo.items():
-            if codigo_anime in catalogo:
-                cada_anime_del_catalogo[1][1] = nuevo_precio
+    flag = True
+    while flag:
+        for codigo in catalogo.items():
+            if codigo[0] == codigo_anime:
+                codigo[1][0] = nuevo_precio
             else:
-                print("No está esté anime en la lista.")
+                print("No existe este codigo en el catalogo.")
+            decision_user = continuar_actualizacion_validado()
+            if decision_user == "s":
+                print("KLAJSDHJKADSADS")
+            elif decision_user == "n":
+                flag = False
 ################################################################################################################
 #OPCION 4
 def Agregar_serie(codigo, titulo, genero, estudio, clasificacion, subtitulado, pais_origen, precio, episodios):
 
 ################################################################################################################
+#OPCION 5
+def eliminar_serie(codigo):
+    if  (codigo in series) and (codigo in catalogo):
+        for code_anime in series.items():
+            if code_anime[0] == codigo:
+                series.pop[code_anime[0]]
+            else:
+                print("No es el código correcto.")
+            for code_anime_catalogo in catalogo.items():
+                if code_anime_catalogo[0] == codigo:
+                    catalogo.pop[0]
+                else:
+                    print("No es el código correcto.")
 #MENÚ INTERACTIVO
 def mostrar_menu():
     print("========== MENÚ PRINCIPAL ==========")
@@ -138,3 +228,4 @@ def inicio_de_programa():
             nuevo_precio_del_anime = nuevo_precio_validado()
             Actualizar_precio_de_serie(codigo_del_anime, nuevo_precio_del_anime)
         elif opcion_usuario == "4":
+inicio_de_programa()
